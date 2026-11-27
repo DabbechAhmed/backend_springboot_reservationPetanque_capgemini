@@ -25,8 +25,9 @@ public class UtilisateurService implements IUtilisateurService{
 
     }
 
-    public Utilisateur getUtilisateurById(Integer userId){
-        return utilisateurRepository.findById(userId).orElseThrow(()-> new ResourceNotFoundException("utilisateur introuvable"));
+    public UtilisateurDto getUtilisateurById(Integer userId){
+        Utilisateur user= utilisateurRepository.findById(userId).orElseThrow(()-> new ResourceNotFoundException("utilisateur introuvable"));
+        return utilisateurMapper.toDto(user);
     }
 
     public UtilisateurDto createUtilisateur(CreateUserRequest createUserRequest){

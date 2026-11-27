@@ -7,7 +7,7 @@ import dev.capgemini.backend.springboot.request.CreateUserRequest;
 
 public interface IUtilisateurService {
    Utilisateur getUtilisateurByEmail(String mail);
-    Utilisateur getUtilisateurById(Integer userId);
+    UtilisateurDto getUtilisateurById(Integer userId);
    UtilisateurDto createUtilisateur(CreateUserRequest createUserRequest);
 
 }

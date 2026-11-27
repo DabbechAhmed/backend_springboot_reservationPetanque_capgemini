@@ -22,13 +22,11 @@ public class UtilisateurController {
     private final IUtilisateurService utilisateurService;
 
     @GetMapping("/{userId}")
-    public ResponseEntity<ApiResponse> getUserById(@RequestParam Integer userId){
-        try {
-            Utilisateur user= utilisateurService.getUtilisateurById(userId);
-            return ResponseEntity.ok(new ApiResponse("Utilisateur trouver",user));
-        } catch (Exception e) {
-            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(),null ));
-        }
+    public ResponseEntity<UtilisateurDto> getUserById(@RequestParam Integer userId){
+
+            UtilisateurDto utilisateurDto= utilisateurService.getUtilisateurById(userId);
+            return ResponseEntity.ok(utilisateurDto);
+
     }
 
     @PostMapping
