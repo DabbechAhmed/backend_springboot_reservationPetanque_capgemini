@@ -1,4 +1,4 @@
 package dev.capgemini.backend.springboot.dto;
 
-public record UtilisateurDto(String nom,String prenom, String mail,String username) {
+public record UtilisateurDto(Integer id,String nom,String prenom, String mail,String username) {
 }
