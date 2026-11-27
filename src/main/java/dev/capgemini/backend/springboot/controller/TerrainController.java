@@ -17,13 +17,8 @@ public class TerrainController {
     private final TerrainService terrainService;
 
     @GetMapping("/{terrainId}")
-    public ResponseEntity<ApiResponse> getTerrainById(@PathVariable Integer terrainId){
-        try {
-
-            TerrainDto terrainDto = terrainService.getTerrainById(terrainId);
-            return ResponseEntity.ok(new ApiResponse("Terrain trouve !!",terrainDto));
-        } catch (Exception e) {
-            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(),null));
-        }
+    public ResponseEntity<TerrainDto> getTerrainById(@PathVariable Integer terrainId) {
+        TerrainDto terrainDto = terrainService.getTerrainById(terrainId);
+        return ResponseEntity.ok(terrainDto);
     }
 }
