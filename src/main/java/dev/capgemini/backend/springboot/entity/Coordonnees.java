@@ -17,7 +17,7 @@ public class Coordonnees {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String laltitude;
+    private String latitude;
 
     private String longitude;
 

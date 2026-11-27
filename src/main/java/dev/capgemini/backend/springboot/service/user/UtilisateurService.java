@@ -12,13 +12,17 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class UtilisateurService implements IUtilisateurService{
 
-    private UtilisateurRepository utilisateurRepository;
+    private final UtilisateurRepository utilisateurRepository;
 
 
     @Override
     public Utilisateur getUtilisateurByEmail(String mail) {
         return Optional.ofNullable(utilisateurRepository.getUtilisateursByMail(mail)).orElseThrow(()-> new ResourceNotFoundException("Utilisateur introuvable"));
 
+    }
+
+    public Utilisateur getUtilisateurById(Integer userId){
+        return utilisateurRepository.findById(userId).orElseThrow(()-> new ResourceNotFoundException("utilisateur introuvable"));
     }
 
 

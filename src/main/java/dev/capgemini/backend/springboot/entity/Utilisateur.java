@@ -22,6 +22,8 @@ public class Utilisateur {
 
     private String nom;
 
+    private String prenom;
+
     private String mail;
 
     private String password;
