@@ -1,7 +1,9 @@
 package dev.capgemini.backend.springboot.service.terrain;
 
+import dev.capgemini.backend.springboot.dto.TerrainDto;
 import dev.capgemini.backend.springboot.entity.Terrain;
 import dev.capgemini.backend.springboot.exception.ResourceNotFoundException;
+import dev.capgemini.backend.springboot.mapper.TerrainMapper;
 import dev.capgemini.backend.springboot.repository.TerrainRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -11,8 +13,11 @@ import org.springframework.stereotype.Service;
 public class TerrainService {
 
     private final TerrainRepository terrainRepository;
+    private final TerrainMapper terrainMapper;
 
-    public Terrain getTerrainById(Integer terrainId){
-        return terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
+    public TerrainDto getTerrainById(Integer terrainId){
+        Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
+        TerrainDto terrainDto = terrainMapper.toDto(terrain);
+        return terrainDto ;
     }
 }
