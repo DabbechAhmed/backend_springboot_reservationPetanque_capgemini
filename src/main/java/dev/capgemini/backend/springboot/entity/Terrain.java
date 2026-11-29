@@ -27,4 +27,16 @@ public class Terrain {
 
     @OneToMany
     private List<Reservation> reservations;
+
+    // Overrides Lombok's @Setter to link both sides in memory
+    public void setCoordonnees(Coordonnees coordonnees) {
+        if (coordonnees == null) {
+            if (this.coordonnees != null) {
+                this.coordonnees.setTerrain(null);
+            }
+        } else {
+            coordonnees.setTerrain(this);
+        }
+        this.coordonnees = coordonnees;
+    }
 }

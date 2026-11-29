@@ -25,7 +25,7 @@ public class TerrainService {
 
     @Transactional
     public TerrainDto createTerrain(TerrainDto newTerrain){
-        if(terrainRepository.existsByNomIgnoreCase(newTerrain)){
+        if(terrainRepository.existsByNomIgnoreCase(newTerrain.nom())){
             throw new AlreadyExistsException("Un terrain avec ce nom existe deja");
         }
 
@@ -34,4 +34,9 @@ public class TerrainService {
         return terrainMapper.toDto(saved);
     }
 
+    public void deleteTerrain(Integer terrainId){
+        Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
+        terrainRepository.delete(terrain);
+
+    }
 }

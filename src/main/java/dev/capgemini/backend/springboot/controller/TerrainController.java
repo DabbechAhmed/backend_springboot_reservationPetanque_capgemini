@@ -30,4 +30,12 @@ public class TerrainController {
         return  ResponseEntity.created(location).body(terrainDto);
 
     }
+
+    @DeleteMapping("/{terrainId}")
+    public ResponseEntity<Void> deleteTerrain(@PathVariable Integer terrainId){
+        terrainService.deleteTerrain(terrainId);
+        return ResponseEntity.noContent().build();
+    }
+
+
 }

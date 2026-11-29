@@ -65,7 +65,6 @@ public class TerrainMapper {
             coord.setLatitude(dto.coordonneesDto().latitude());
             coord.setLongitude(dto.coordonneesDto().longitude());
         } else {
-            // Triggers orphanRemoval = true and deletes the old row from MariaDB
             existingTerrain.setCoordonnees(null);
         }
     }
