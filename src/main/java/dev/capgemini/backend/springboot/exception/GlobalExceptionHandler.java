@@ -13,4 +13,9 @@ public class GlobalExceptionHandler {
         // Génère automatiquement un JSON propre avec statut 404 et ton message d'erreur
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
+    @ExceptionHandler(AlreadyExistsException.class)
+    public ProblemDetail handleAlreadyExists(AlreadyExistsException ex) {
+        // Génère automatiquement un JSON propre avec statut 404 et ton message d'erreur
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
 }

@@ -7,7 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import static org.springframework.http.HttpStatus.NOT_FOUND;
+import java.net.URI;
+
 
 @RestController
 @RequestMapping("api/v1/terrains")
@@ -20,5 +21,13 @@ public class TerrainController {
     public ResponseEntity<TerrainDto> getTerrainById(@PathVariable Integer terrainId) {
         TerrainDto terrainDto = terrainService.getTerrainById(terrainId);
         return ResponseEntity.ok(terrainDto);
+    }
+
+    @PostMapping
+    public ResponseEntity<TerrainDto> createTerrain(@RequestBody TerrainDto newTerrain){
+        TerrainDto terrainDto=terrainService.createTerrain(newTerrain);
+        URI location = URI.create("/api/terrains/" + terrainDto.id());
+        return  ResponseEntity.created(location).body(terrainDto);
+
     }
 }

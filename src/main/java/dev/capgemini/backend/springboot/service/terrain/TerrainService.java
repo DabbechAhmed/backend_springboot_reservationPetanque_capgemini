@@ -2,11 +2,13 @@ package dev.capgemini.backend.springboot.service.terrain;
 
 import dev.capgemini.backend.springboot.dto.TerrainDto;
 import dev.capgemini.backend.springboot.entity.Terrain;
+import dev.capgemini.backend.springboot.exception.AlreadyExistsException;
 import dev.capgemini.backend.springboot.exception.ResourceNotFoundException;
 import dev.capgemini.backend.springboot.mapper.TerrainMapper;
 import dev.capgemini.backend.springboot.repository.TerrainRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @AllArgsConstructor
@@ -19,6 +21,17 @@ public class TerrainService {
         Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
         TerrainDto terrainDto = terrainMapper.toDto(terrain);
         return terrainDto ;
+    }
+
+    @Transactional
+    public TerrainDto createTerrain(TerrainDto newTerrain){
+        if(terrainRepository.existsByNomIgnoreCase(newTerrain)){
+            throw new AlreadyExistsException("Un terrain avec ce nom existe deja");
+        }
+
+        Terrain terrain= terrainMapper.toEntity(newTerrain);
+        Terrain saved =terrainRepository.save(terrain);
+        return terrainMapper.toDto(saved);
     }
 
 }

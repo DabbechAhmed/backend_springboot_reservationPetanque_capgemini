@@ -8,7 +8,10 @@ import java.util.Optional;
 
 public interface UtilisateurRepository extends JpaRepository<Utilisateur,Integer> {
 
-    Utilisateur getUtilisateursByMail(String mail);
+    Optional<Utilisateur> getUtilisateursByMail(String mail);
 
+    boolean existsByMail(String mail);
     List<Utilisateur> mail(String mail);
+
+    boolean existsByUsername(String username);
 }

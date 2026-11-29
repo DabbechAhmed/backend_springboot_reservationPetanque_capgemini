@@ -22,6 +22,9 @@ public class Terrain {
     private String nom;
     private String description;
 
+    @OneToOne(mappedBy = "terrain", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Coordonnees coordonnees;
+
     @OneToMany
     private List<Reservation> reservations;
 }

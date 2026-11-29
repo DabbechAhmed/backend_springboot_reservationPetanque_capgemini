@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
@@ -32,9 +33,20 @@ public class UtilisateurController {
     @PostMapping
     public ResponseEntity<UtilisateurDto> createUtilisateur(@RequestBody CreateUserRequest createUserRequest){
         UtilisateurDto utilisateurDto=utilisateurService.createUtilisateur(createUserRequest);
-        URI location = URI.create("/api/terrains/" + utilisateurDto.id());
-
+        URI location = URI.create("/api/users/" + utilisateurDto.id());
         return ResponseEntity.created(location).body(utilisateurDto);
+    }
+
+    @GetMapping("/")
+    public ResponseEntity<List<UtilisateurDto>> getAllUtilisateurs (){
+        List<UtilisateurDto> utilisateurDtoList=utilisateurService.getAllUtilisateurs();
+        return ResponseEntity.ok(utilisateurDtoList);
+    }
+
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<Void> deleteUserById(@PathVariable Integer userId){
+        utilisateurService.deleteUserById(userId);
+        return ResponseEntity.noContent().build();
     }
 
 

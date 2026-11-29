@@ -21,4 +21,8 @@ public class Coordonnees {
 
     private String longitude;
 
+    @OneToOne
+    @JoinColumn(name = "terrain_id", referencedColumnName = "id", unique = true)
+    private Terrain terrain;
+
 }
