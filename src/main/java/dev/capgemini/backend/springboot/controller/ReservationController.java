@@ -1,0 +1,42 @@
+package dev.capgemini.backend.springboot.controller;
+
+import dev.capgemini.backend.springboot.dto.ReservationDto;
+import dev.capgemini.backend.springboot.entity.Reservation;
+import dev.capgemini.backend.springboot.request.CreateReservationRequest;
+import dev.capgemini.backend.springboot.service.reservation.ReservationService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+
+@RestController
+@RequestMapping("api/v1/reservations")
+@RequiredArgsConstructor
+public class ReservationController {
+
+    private final ReservationService reservationService;
+
+    @GetMapping("/{reservationId}")
+    public ResponseEntity<ReservationDto> getReservationById(@PathVariable Integer reservationId){
+        ReservationDto reservationDto=reservationService.getReservationById(reservationId);
+        return ResponseEntity.ok(reservationDto);
+    }
+
+    @PostMapping
+    public ResponseEntity<ReservationDto> createReservation(@RequestBody CreateReservationRequest reservationRequest){
+        ReservationDto reservationDto=reservationService.createReservation(reservationRequest);
+        URI location = URI.create("/api/reservations/" + reservationDto.id());
+        return  ResponseEntity.created(location).body(reservationDto);
+    }
+
+    @DeleteMapping("/{reservationId}")
+    public ResponseEntity<Void> deleteReservation(@PathVariable Integer reservationId){
+        reservationService.deleteReservation(reservationId);
+        return ResponseEntity.noContent().build();
+    }
+
+
+
+
+}
