@@ -9,6 +9,7 @@ import dev.capgemini.backend.springboot.repository.TerrainRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -21,6 +22,13 @@ public class TerrainService {
         Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
         TerrainDto terrainDto = terrainMapper.toDto(terrain);
         return terrainDto ;
+    }
+
+    public List<TerrainDto> getAllTerrains() {
+        return terrainRepository.findAll()
+                .stream()
+                .map(terrainMapper::toDto)
+                .toList();
     }
 
     @Transactional

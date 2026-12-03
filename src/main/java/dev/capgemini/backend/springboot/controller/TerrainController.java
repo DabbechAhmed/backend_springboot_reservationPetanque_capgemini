@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 
 @RestController
@@ -21,6 +22,11 @@ public class TerrainController {
     public ResponseEntity<TerrainDto> getTerrainById(@PathVariable Integer terrainId) {
         TerrainDto terrainDto = terrainService.getTerrainById(terrainId);
         return ResponseEntity.ok(terrainDto);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TerrainDto>> getAllTerrains() {
+        return ResponseEntity.ok(terrainService.getAllTerrains());
     }
 
     @PostMapping
