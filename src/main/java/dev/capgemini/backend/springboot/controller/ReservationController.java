@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("api/v1/reservations")
@@ -21,6 +22,11 @@ public class ReservationController {
     public ResponseEntity<ReservationDto> getReservationById(@PathVariable Integer reservationId){
         ReservationDto reservationDto=reservationService.getReservationById(reservationId);
         return ResponseEntity.ok(reservationDto);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ReservationDto>> getAllReservations(){
+        return ResponseEntity.ok(reservationService.getAllReservations());
     }
 
     @PostMapping

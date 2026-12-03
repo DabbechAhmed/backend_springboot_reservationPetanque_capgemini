@@ -13,6 +13,8 @@ import dev.capgemini.backend.springboot.request.CreateReservationRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ReservationService {
@@ -37,6 +39,10 @@ public class ReservationService {
         Reservation savedReservation = reservationRepository.save(reservation);
         return reservationMapper.toDto(savedReservation);
 
+    }
+
+    public List<ReservationDto> getAllReservations(){
+        return reservationRepository.findAll().stream().map(reservationMapper::toDto).toList();
     }
 
 

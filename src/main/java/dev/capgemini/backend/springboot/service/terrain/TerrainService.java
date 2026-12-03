@@ -20,8 +20,7 @@ public class TerrainService {
 
     public TerrainDto getTerrainById(Integer terrainId){
         Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
-        TerrainDto terrainDto = terrainMapper.toDto(terrain);
-        return terrainDto ;
+        return terrainMapper.toDto(terrain);
     }
 
     public List<TerrainDto> getAllTerrains() {
@@ -36,11 +35,11 @@ public class TerrainService {
         if(terrainRepository.existsByNomIgnoreCase(newTerrain.nom())){
             throw new AlreadyExistsException("Un terrain avec ce nom existe deja");
         }
-
         Terrain terrain= terrainMapper.toEntity(newTerrain);
         Terrain saved =terrainRepository.save(terrain);
         return terrainMapper.toDto(saved);
     }
+
 
     public void deleteTerrain(Integer terrainId){
         Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
