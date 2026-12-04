@@ -29,6 +29,9 @@ public class Utilisateur {
     private String password;
 
     private String username;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "varchar(20) default 'ROLE_USER'")
+    private Role role = Role.ROLE_USER;
 
     @OneToMany
     private List<Reservation> reservations;

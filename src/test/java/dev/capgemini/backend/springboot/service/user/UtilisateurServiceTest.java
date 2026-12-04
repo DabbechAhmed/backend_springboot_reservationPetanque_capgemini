@@ -2,6 +2,7 @@ package dev.capgemini.backend.springboot.service;
 
 
 import dev.capgemini.backend.springboot.dto.UtilisateurDto;
+import dev.capgemini.backend.springboot.entity.Role;
 import dev.capgemini.backend.springboot.entity.Utilisateur;
 import dev.capgemini.backend.springboot.exception.AlreadyExistsException;
 import dev.capgemini.backend.springboot.mapper.UtilisateurMapper;
@@ -38,7 +39,7 @@ class UtilisateurServiceTest {
         // Arrange
         CreateUserRequest request = new CreateUserRequest("Dupont", "Jean", "jean@test.com", "jdupont", "rawPass123");
         Utilisateur mappedUser = new Utilisateur();
-        Utilisateur savedUser = new Utilisateur(1, "Dupont", "Jean", "jean@test.com", "hashedPass", "jdupont", null);
+        Utilisateur savedUser = new Utilisateur(1, "Dupont", "Jean", "jean@test.com", "hashedPass", "jdupont", Role.ROLE_USER, null);
         UtilisateurDto expectedDto = new UtilisateurDto(1, "Dupont", "Jean", "jean@test.com", "jdupont");
 
         when(utilisateurRepository.existsByMail("jean@test.com")).thenReturn(false);

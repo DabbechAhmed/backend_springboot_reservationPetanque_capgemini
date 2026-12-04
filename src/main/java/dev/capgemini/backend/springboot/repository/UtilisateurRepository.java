@@ -13,4 +13,6 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur,Integer
     boolean existsByMail(String mail);
 
     boolean existsByUsername(String username);
+
+    Optional<Utilisateur> findByMail(String mail);
 }
