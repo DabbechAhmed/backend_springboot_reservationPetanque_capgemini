@@ -25,7 +25,7 @@ public class Terrain {
     @OneToOne(mappedBy = "terrain", cascade = CascadeType.ALL, orphanRemoval = true)
     private Coordonnees coordonnees;
 
-    @OneToMany
+    @OneToMany(mappedBy = "terrain", cascade = CascadeType.ALL)
     private List<Reservation> reservations;
 
     // Overrides Lombok's @Setter to link both sides in memory

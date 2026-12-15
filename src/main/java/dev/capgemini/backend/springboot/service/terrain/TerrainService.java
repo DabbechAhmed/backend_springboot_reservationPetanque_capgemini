@@ -41,6 +41,7 @@ public class TerrainService {
     }
 
 
+
     public void deleteTerrain(Integer terrainId){
         Terrain terrain =terrainRepository.findById(terrainId).orElseThrow(()-> new ResourceNotFoundException("Terrain introuvable"));
         terrainRepository.delete(terrain);

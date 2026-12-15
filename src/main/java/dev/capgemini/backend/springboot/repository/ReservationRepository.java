@@ -2,6 +2,23 @@ package dev.capgemini.backend.springboot.repository;
 
 import dev.capgemini.backend.springboot.entity.Reservation;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.time.LocalDateTime;
 
 public interface ReservationRepository extends JpaRepository<Reservation,Integer> {
+
+    @Query("""
+        SELECT COALESCE(SUM(r.reservation), 0)
+        FROM Reservation r
+        WHERE r.terrain.id = :terrainId
+          AND r.dateDebut < :dateFin
+          AND r.dateFin > :dateDebut
+    """)
+    Integer countPlacesOccupees(
+            @Param("terrainId") Integer terrainId,
+            @Param("dateDebut") LocalDateTime dateDebut,
+            @Param("dateFin") LocalDateTime dateFin
+    );
 }

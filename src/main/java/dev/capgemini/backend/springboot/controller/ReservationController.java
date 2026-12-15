@@ -3,9 +3,11 @@ package dev.capgemini.backend.springboot.controller;
 import dev.capgemini.backend.springboot.dto.ReservationDto;
 import dev.capgemini.backend.springboot.entity.Reservation;
 import dev.capgemini.backend.springboot.request.CreateReservationRequest;
+import dev.capgemini.backend.springboot.security.CustomUserDetails;
 import dev.capgemini.backend.springboot.service.reservation.ReservationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -30,8 +32,8 @@ public class ReservationController {
     }
 
     @PostMapping
-    public ResponseEntity<ReservationDto> createReservation(@RequestBody CreateReservationRequest reservationRequest){
-        ReservationDto reservationDto=reservationService.createReservation(reservationRequest);
+    public ResponseEntity<ReservationDto> createReservation(@RequestBody CreateReservationRequest reservationRequest, @AuthenticationPrincipal CustomUserDetails currentUser){
+        ReservationDto reservationDto=reservationService.createReservation(reservationRequest,currentUser.getMail());
         URI location = URI.create("/api/reservations/" + reservationDto.id());
         return  ResponseEntity.created(location).body(reservationDto);
     }

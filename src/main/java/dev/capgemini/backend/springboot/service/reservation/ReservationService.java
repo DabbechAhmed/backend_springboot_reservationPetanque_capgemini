@@ -30,13 +30,38 @@ public class ReservationService {
         return reservationMapper.toDto(reservation);
     }
 
-    public ReservationDto createReservation(CreateReservationRequest newReservation) {
-        Utilisateur utilisateur = utilisateurRepository.findById(newReservation.utilisateurId()).orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable"));
-        Terrain terrain = terrainRepository.findById(newReservation.terrainId()).orElseThrow(() -> new ResourceNotFoundException("Terrain introuvable"));
-        Reservation reservation = reservationMapper.toEntity(newReservation);
-        reservation.setUtilisateur(utilisateur);
-        reservation.setTerrain(terrain);
-        Reservation savedReservation = reservationRepository.save(reservation);
+    public ReservationDto createReservation(CreateReservationRequest request, String userMail) {
+        if (!request.dateDebut().isBefore(request.dateFin())) {
+            throw new IllegalArgumentException("La date de début doit être antérieure à la date de fin.");
+        }
+        Utilisateur utilisateur = utilisateurRepository.findByMail(userMail).orElseThrow(()-> new ResourceNotFoundException("Utilisateur non existant"));
+        Terrain terrain = terrainRepository.findById(request.terrainId()).orElseThrow(() -> new ResourceNotFoundException("Terrain introuvable"));
+
+        int capaciteMax = terrain.getQuantite() != null ? terrain.getQuantite() : 0;
+
+        int placesOccupees = reservationRepository.countPlacesOccupees(
+                terrain.getId(),
+                request.dateDebut(),
+                request.dateFin()
+        );
+
+        int placesRestantes = capaciteMax - placesOccupees;
+
+        if (request.reservation() > placesRestantes) {
+            throw new IllegalStateException(
+                    "Capacité insuffisante sur ce créneau. Places restantes : " + Math.max(0, placesRestantes)
+            );
+        }
+
+        Reservation nouvelleReservation = new Reservation();
+        nouvelleReservation.setUtilisateur(utilisateur);
+        nouvelleReservation.setTerrain(terrain);
+        nouvelleReservation.setReservation(request.reservation());
+        nouvelleReservation.setDateDebut(request.dateDebut());
+        nouvelleReservation.setDateFin(request.dateFin());
+        Reservation savedReservation = reservationRepository.save(nouvelleReservation);
+
+
         return reservationMapper.toDto(savedReservation);
 
     }

@@ -7,6 +7,7 @@ import dev.capgemini.backend.springboot.response.ApiResponse;
 import dev.capgemini.backend.springboot.service.user.IUtilisateurService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
