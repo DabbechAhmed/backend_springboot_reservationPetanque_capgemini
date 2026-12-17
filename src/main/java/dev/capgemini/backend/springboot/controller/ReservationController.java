@@ -50,6 +50,13 @@ public class ReservationController {
         );
         return ResponseEntity.ok(updated);
     }
+    @GetMapping("/me")
+    public ResponseEntity<List<ReservationDto>> getMyReservations(
+            @AuthenticationPrincipal CustomUserDetails currentUser) {
+        List<ReservationDto> reservations =
+                reservationService.getReservationsByEmail(currentUser.getMail());
+        return ResponseEntity.ok(reservations);
+    }
 
     @DeleteMapping("/{reservationId}")
     public ResponseEntity<Void> deleteReservation(@PathVariable Integer reservationId){

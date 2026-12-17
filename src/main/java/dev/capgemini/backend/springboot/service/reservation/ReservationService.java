@@ -124,6 +124,14 @@ public class ReservationService {
         return reservationMapper.toDto(reservationRepository.save(existing));
     }
 
+    @Transactional(readOnly = true)
+    public List<ReservationDto> getReservationsByEmail(String email) {
+        return reservationRepository.findReservationsByUtilisateur_Mail(email)
+                .stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
 
     public void deleteReservation(Integer reservationId){
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow(()-> new ResourceNotFoundException("Reservation introuvable"));
