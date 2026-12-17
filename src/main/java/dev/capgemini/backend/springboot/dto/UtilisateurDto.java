@@ -1,4 +1,6 @@
 package dev.capgemini.backend.springboot.dto;
 
-public record UtilisateurDto(Integer id,String nom,String prenom, String mail,String username) {
+import dev.capgemini.backend.springboot.entity.Role;
+
+public record UtilisateurDto(Integer id, String nom, String prenom, String mail, String username, Role role) {
 }

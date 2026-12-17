@@ -40,7 +40,7 @@ class UtilisateurServiceTest {
         CreateUtilisateurRequest request = new CreateUtilisateurRequest("Dupont", "Jean", "jean@test.com", "jdupont", "rawPass123");
         Utilisateur mappedUser = new Utilisateur();
         Utilisateur savedUser = new Utilisateur(1, "Dupont", "Jean", "jean@test.com", "hashedPass", "jdupont", Role.ROLE_USER, null);
-        UtilisateurDto expectedDto = new UtilisateurDto(1, "Dupont", "Jean", "jean@test.com", "jdupont");
+        UtilisateurDto expectedDto = new UtilisateurDto(1, "Dupont", "Jean", "jean@test.com", "jdupont", Role.ROLE_USER);
 
         when(utilisateurRepository.existsByMail("jean@test.com")).thenReturn(false);
         when(utilisateurMapper.toEntity(request)).thenReturn(mappedUser);

@@ -17,7 +17,8 @@ public class UtilisateurMapper {
                 entity.getNom(),
                 entity.getPrenom(),
                 entity.getMail(),
-                entity.getUsername()
+                entity.getUsername(),
+                entity.getRole()
         );
     }
     public Utilisateur toEntity(CreateUtilisateurRequest createUserRequest) {
