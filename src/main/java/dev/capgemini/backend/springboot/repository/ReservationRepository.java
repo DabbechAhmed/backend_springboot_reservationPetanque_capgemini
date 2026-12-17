@@ -21,4 +21,19 @@ public interface ReservationRepository extends JpaRepository<Reservation,Integer
             @Param("dateDebut") LocalDateTime dateDebut,
             @Param("dateFin") LocalDateTime dateFin
     );
+
+    @Query("""
+    SELECT COALESCE(SUM(r.reservation), 0)
+    FROM Reservation r
+    WHERE r.terrain.id = :terrainId
+      AND r.id <> :excludeId
+      AND r.dateDebut < :dateFin
+      AND r.dateFin > :dateDebut
+""")
+    int countPlacesOccupeesExcludingId(
+            @Param("terrainId") Integer terrainId,
+            @Param("excludeId") Integer excludeId,
+            @Param("dateDebut") LocalDateTime dateDebut,
+            @Param("dateFin") LocalDateTime dateFin
+    );
 }

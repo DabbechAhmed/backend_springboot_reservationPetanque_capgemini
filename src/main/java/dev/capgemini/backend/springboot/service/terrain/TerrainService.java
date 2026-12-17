@@ -50,7 +50,7 @@ public class TerrainService {
         terrain.setNom(request.nom());
         terrain.setDescription(request.description());
 
-        // Mise à jour ou création de @OneToOne Coordonnees sans CoordonneesMapper
+        // Mise à jour ou création de @OneToOne Coordonnees
         if (request.coordonnees() == null) {
             terrain.setCoordonnees(null);
         } else {
@@ -69,6 +69,7 @@ public class TerrainService {
 
         return terrainMapper.toDto(terrainRepository.save(terrain));
     }
+
 
 
 

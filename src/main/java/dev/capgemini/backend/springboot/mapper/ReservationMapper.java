@@ -4,7 +4,7 @@ import dev.capgemini.backend.springboot.dto.ReservationDto;
 import dev.capgemini.backend.springboot.dto.TerrainDto;
 import dev.capgemini.backend.springboot.dto.UtilisateurDto;
 import dev.capgemini.backend.springboot.entity.Reservation;
-import dev.capgemini.backend.springboot.request.CreateReservationRequest;
+import dev.capgemini.backend.springboot.request.ReservationRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -38,7 +38,7 @@ public class ReservationMapper {
     }
 
 
-    public Reservation toEntity(CreateReservationRequest dto) {
+    public Reservation toEntity(ReservationRequest dto) {
         if (dto == null) {
             return null;
         }

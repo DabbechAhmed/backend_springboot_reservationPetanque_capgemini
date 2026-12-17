@@ -1,8 +1,7 @@
 package dev.capgemini.backend.springboot.controller;
 
 import dev.capgemini.backend.springboot.dto.ReservationDto;
-import dev.capgemini.backend.springboot.entity.Reservation;
-import dev.capgemini.backend.springboot.request.CreateReservationRequest;
+import dev.capgemini.backend.springboot.request.ReservationRequest;
 import dev.capgemini.backend.springboot.security.CustomUserDetails;
 import dev.capgemini.backend.springboot.service.reservation.ReservationService;
 import lombok.RequiredArgsConstructor;
@@ -32,10 +31,24 @@ public class ReservationController {
     }
 
     @PostMapping
-    public ResponseEntity<ReservationDto> createReservation(@RequestBody CreateReservationRequest reservationRequest, @AuthenticationPrincipal CustomUserDetails currentUser){
+    public ResponseEntity<ReservationDto> createReservation(@RequestBody ReservationRequest reservationRequest, @AuthenticationPrincipal CustomUserDetails currentUser){
         ReservationDto reservationDto=reservationService.createReservation(reservationRequest,currentUser.getMail());
         URI location = URI.create("/api/reservations/" + reservationDto.id());
         return  ResponseEntity.created(location).body(reservationDto);
+    }
+
+    @PutMapping("/{reservationId}")
+    public ResponseEntity<ReservationDto> updateReservation(
+            @PathVariable Integer reservationId,
+            @RequestBody ReservationRequest request,
+            @AuthenticationPrincipal CustomUserDetails currentUser
+    ) {
+        ReservationDto updated = reservationService.updateReservation(
+                reservationId,
+                request,
+                currentUser.getUsername()
+        );
+        return ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{reservationId}")
