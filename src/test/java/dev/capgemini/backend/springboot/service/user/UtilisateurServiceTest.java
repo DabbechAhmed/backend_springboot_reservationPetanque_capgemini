@@ -7,7 +7,7 @@ import dev.capgemini.backend.springboot.entity.Utilisateur;
 import dev.capgemini.backend.springboot.exception.AlreadyExistsException;
 import dev.capgemini.backend.springboot.mapper.UtilisateurMapper;
 import dev.capgemini.backend.springboot.repository.UtilisateurRepository;
-import dev.capgemini.backend.springboot.request.CreateUserRequest;
+import dev.capgemini.backend.springboot.request.CreateUtilisateurRequest;
 import dev.capgemini.backend.springboot.service.user.UtilisateurService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,7 +37,7 @@ class UtilisateurServiceTest {
     @Test
     void createUtilisateur_shouldHashPasswordAndSave_whenEmailIsNew() {
         // Arrange
-        CreateUserRequest request = new CreateUserRequest("Dupont", "Jean", "jean@test.com", "jdupont", "rawPass123");
+        CreateUtilisateurRequest request = new CreateUtilisateurRequest("Dupont", "Jean", "jean@test.com", "jdupont", "rawPass123");
         Utilisateur mappedUser = new Utilisateur();
         Utilisateur savedUser = new Utilisateur(1, "Dupont", "Jean", "jean@test.com", "hashedPass", "jdupont", Role.ROLE_USER, null);
         UtilisateurDto expectedDto = new UtilisateurDto(1, "Dupont", "Jean", "jean@test.com", "jdupont");
@@ -60,7 +60,7 @@ class UtilisateurServiceTest {
     @Test
     void createUtilisateur_shouldThrowException_whenEmailAlreadyExists() {
         // Arrange
-        CreateUserRequest request = new CreateUserRequest("Dupont", "Jean", "jean@test.com", "jdupont", "rawPass123");
+        CreateUtilisateurRequest request = new CreateUtilisateurRequest("Dupont", "Jean", "jean@test.com", "jdupont", "rawPass123");
         when(utilisateurRepository.existsByMail("jean@test.com")).thenReturn(true);
 
         // Act & Assert

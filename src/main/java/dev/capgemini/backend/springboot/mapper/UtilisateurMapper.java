@@ -1,10 +1,8 @@
 package dev.capgemini.backend.springboot.mapper;
 
-import dev.capgemini.backend.springboot.dto.TerrainDto;
 import dev.capgemini.backend.springboot.dto.UtilisateurDto;
-import dev.capgemini.backend.springboot.entity.Terrain;
 import dev.capgemini.backend.springboot.entity.Utilisateur;
-import dev.capgemini.backend.springboot.request.CreateUserRequest;
+import dev.capgemini.backend.springboot.request.CreateUtilisateurRequest;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -22,7 +20,7 @@ public class UtilisateurMapper {
                 entity.getUsername()
         );
     }
-    public Utilisateur toEntity(CreateUserRequest createUserRequest) {
+    public Utilisateur toEntity(CreateUtilisateurRequest createUserRequest) {
         if (createUserRequest == null) {
             return null;
         }
